@@ -1,0 +1,18 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Geschützte Seite</title><style>
+*{box-sizing:border-box;margin:0}body{min-height:100vh;display:grid;place-items:center;padding:20px;color:#e8eef6;font:18px/1.5 system-ui,sans-serif;background:radial-gradient(800px 560px at 50% 30%,#12404a,#070d18 72%)}
+form{width:min(420px,100%);padding:40px 32px;text-align:center;border:1px solid #f0cf8e66;background:#0a1422e6;border-radius:6px}svg{height:74px;margin-bottom:12px}h1{font:600 26px Georgia,serif;color:#f0cf8e;margin-bottom:6px}p{color:#a9bacb}
+label{display:block;text-align:left;margin:24px 0 6px;font-size:15px;color:#a9bacb}input{width:100%;font:inherit;padding:13px 14px;color:#fff;background:#050a13;border:1px solid #35d6c866;border-radius:4px}button{width:100%;margin-top:16px;padding:14px;font:600 18px system-ui;color:#062420;background:linear-gradient(#8ff5ea,#2bbcb0);border:0;border-radius:4px;cursor:pointer}button:disabled{opacity:.6}
+:focus-visible{outline:2px solid #f0cf8e;outline-offset:3px}#m{min-height:27px;margin-top:14px;color:#ffb4a8}#b{height:4px;background:#35d6c8;width:0;margin-top:8px;transition:width .2s}</style></head><body>
+<form><svg viewBox="0 0 60 100" aria-hidden="true"><path d="M30 2 50 38 30 98 10 38z" fill="#35d6c8"/><path d="M30 2 50 38 30 44z" fill="#b8fff6"/><path d="M30 44 50 38 30 98z" fill="#1a8f88"/></svg><h1>Nur für Eingeladene</h1><p>Gib das Passwort ein, das du bekommen hast.</p><label for="p">Passwort</label><input id="p" type="password" autocomplete="current-password" autocapitalize="none" required autofocus><button>Öffnen</button><div id="m" role="status"></div><div id="b"></div></form>
+<script>
+const S=Uint8Array.from(atob("23mb0yQOX2uBisMxpyl/5Q=="),c=>c.charCodeAt(0)),$=i=>document.getElementById(i),f=document.querySelector("form"),K="er23mb0y";
+const hol=async(k,n)=>{const r=await fetch("d/"+n+".bin");if(!r.ok)throw new Error("netz");const b=await r.arrayBuffer();return crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},k,b.slice(12))};
+async function auf(k){const s=JSON.parse(new TextDecoder().decode(await hol(k,0)));$("m").style.color="#a9bacb";$("m").textContent="Seite wird geladen …";let n=0;const u={};
+await Promise.all(s.liste.map(async([i,a])=>{u[i]=URL.createObjectURL(new Blob([await hol(k,i)],{type:a}));$("b").style.width=100*++n/s.liste.length+"%"}));
+document.open();document.write(s.h.replace(/@@(\d+)@@/g,(m,i)=>u[i]||""));document.close()}
+f.onsubmit=async e=>{e.preventDefault();const t=f.querySelector("button");t.disabled=true;$("m").textContent="";try{
+const k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:S,iterations:600000,hash:"SHA-256"},await crypto.subtle.importKey("raw",new TextEncoder().encode($("p").value.trim()),"PBKDF2",false,["deriveKey"]),{name:"AES-GCM",length:256},true,["decrypt"]);
+await hol(k,0);try{sessionStorage.setItem(K,btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey("raw",k)))))}catch(_){}await auf(k)}
+catch(x){$("m").style.color="#ffb4a8";$("m").textContent=x.name==="OperationError"?"Das Passwort stimmt nicht.":"Die Seite lädt gerade nicht. Bitte noch einmal versuchen.";t.disabled=false}};
+(async()=>{let r;try{r=sessionStorage.getItem(K)}catch(_){}if(!r)return;try{await auf(await crypto.subtle.importKey("raw",Uint8Array.from(atob(r),c=>c.charCodeAt(0)),"AES-GCM",false,["decrypt"]))}catch(_){try{sessionStorage.removeItem(K)}catch(e){}}})();
+</script></body></html>
